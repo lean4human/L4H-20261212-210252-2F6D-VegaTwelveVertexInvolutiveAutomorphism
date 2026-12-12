@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four retained vertices are fixed and eight are moved, with the omitted label treated as isolated in the ambient representation.",
+      "clause": "source-claim",
+      "conclusion": "The map squares to the identity, preserves all edges and nonedges, and leaves the omitted label fixed. Thus it restricts to a graph automorphism.",
+      "definitions": "The map contains four disjoint swaps between exactly the printed pairs of labels. The remaining labels are fixed.",
+      "dependencies": "The graph is constructed only from the incidence rules in Section two. The four swaps are given on page ten of the fixed edition.",
+      "hypotheses": "The adjacency check uses deletion of the second center and retention of the first red vertex, precisely the graph of the twelve-vertex case.",
+      "nonvacuity": "Independent finite enumeration of the twelve retained labels gives twenty-four edges, whose images under the printed swaps are the same edges.",
+      "quantifiers": "The involution acts on the complete label type. Its restriction to the twelve retained labels is meaningful because the deleted center is fixed.",
+      "scope_and_credit": "This is the relabeling used in the twelve-vertex case, separate from the full-graph map in equation two point one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ed3c66884df53d6e8fbb42dc54699b1f146fe9aef0f7c9324f1202d36ccefff",
+  "repository": "lean4human/L4H-20261212-210252-2F6D-VegaTwelveVertexInvolutiveAutomorphism",
+  "reviewer_operation": "site-review-56jT9fWT9-jhqjxLXnxvTgnXfdQcnPVh1--kFJl0U6U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the frozen edition at this location and matched each quantified condition and conclusion to the exact manuscript and Lean. The recomputed byte digests match, and the clause occurs in both the quotation and its manuscript. The map squares to the identity, preserves all edges and nonedges, and leaves the omitted label fixed. Thus it restricts to a graph automorphism. This is the relabeling used in the twelve-vertex case, separate from the full-graph map in equation two point one.",
+  "source_digest": "2b281f26e1829e7986a935d054060ffa02af69e63996c89570193a2320372a69",
+  "target_id": "proposition"
+}

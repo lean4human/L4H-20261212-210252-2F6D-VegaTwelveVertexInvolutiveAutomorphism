@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "exchanges |Vx|+ |Vg0|",
+      "id": "source-claim",
+      "lean_fragment": "Function.Involutive VegaTwelveVertexInvolution ∧\n  VegaTwelveVertexInvolution .apexY = .apexY ∧\n  ∀ u v : VegaVertex 2,\n    VegaAdj true false (VegaTwelveVertexInvolution u) (VegaTwelveVertexInvolution v) ↔\n      VegaAdj true false u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-805f690bf4e834020b4d41c3ae3da373c6865180",
+  "reading": {
+    "en": {
+      "contribution": "It permits exchanging the class-size sums in the twelve-vertex case of Lemma Five dot Two.",
+      "credit": "César Bispo, Walner Mendonça and Guilherme Oliveira Mota, Sparse halves above one third, December 2026 preprint.",
+      "motivation": "It permits exchanging the class-size sums in the twelve-vertex case of Lemma Five dot Two.",
+      "statement": "The displayed permutation swapping $x$ with $y_g$, $x_g$ with $g_0$, $y_r$ with $b_0$, and $y_b$ with $r_1$ is an involutive automorphism of the index-two Vega graph with $y$ deleted.",
+      "title": "An involution of the twelve-vertex Vega graph"
+    },
+    "zh": {
+      "contribution": "形式化十二顶点 Vega 图的一个对合的完整陈述。",
+      "credit": "来源为所列固定版本。",
+      "motivation": "核验十二顶点 Vega 图的一个对合。",
+      "statement": "交换 $x$ 与 $y_g$、$x_g$ 与 $g_0$、$y_r$ 与 $b_0$ 及 $y_b$ 与 $r_1$ 的置换是删去 $y$ 的二阶 Vega 图的对合自同构。",
+      "title": "十二顶点 Vega 图的一个对合"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210252-2F6D-VegaTwelveVertexInvolutiveAutomorphism",
+  "review_scope": {
+    "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+    "correspondence": {
+      "conclusion": "The displayed permutation swapping $x$ with $y_g$, $x_g$ with $g_0$, $y_r$ with $b_0$, and $y_b$ with $r_1$ is an involutive automorphism of the index-two Vega graph with $y$ deleted.",
+      "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+      "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+      "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+      "reviewer": "site-review-56jT9fWT9-jhqjxLXnxvTgnXfdQcnPVh1--kFJl0U6U",
+      "scope": "It permits exchanging the class-size sums in the twelve-vertex case of Lemma Five dot Two.",
+      "source_statement": "Read the quoted clause in Section 5.2, page 10, automorphism of the twelve-vertex Vega graph of the fixed edition."
+    },
+    "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+    "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+    "nonvacuity": "The involution fixes the removed center and acts on the twelve retained vertices. Its four transpositions include the first center and the green shadow.",
+    "preparer": "site-publication-805f690bf4e834020b4d41c3ae3da373c6865180",
+    "reviewer": "site-review-56jT9fWT9-jhqjxLXnxvTgnXfdQcnPVh1--kFJl0U6U",
+    "source_sha256": "2b281f26e1829e7986a935d054060ffa02af69e63996c89570193a2320372a69",
+    "target_digest": "676110fb762e9ef0cd00634f287101a85d155fda4fefceecf3d227dd29765c46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bispo",
+      "Walner Mendonça",
+      "Guilherme Oliveira Mota"
+    ],
+    "locator": "Section 5.2, page 10, automorphism of the twelve-vertex Vega graph",
+    "path": "README.md",
+    "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+    "revision": "805f690bf4e834020b4d41c3ae3da373c6865180",
+    "sha256": "2b281f26e1829e7986a935d054060ffa02af69e63996c89570193a2320372a69"
+  },
+  "source_digest": "2b281f26e1829e7986a935d054060ffa02af69e63996c89570193a2320372a69",
+  "sources": {
+    "README.md": {
+      "sha256": "2b281f26e1829e7986a935d054060ffa02af69e63996c89570193a2320372a69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive VegaColor where\n  | red | blue | green\n  deriving DecidableEq\n\ninductive VegaVertex (i : ℕ) where\n  | red : Fin i → VegaVertex i\n  | blue : Fin i → VegaVertex i\n  | green : Fin (i - 1) → VegaVertex i\n  | cycleX : VegaColor → VegaVertex i\n  | cycleY : VegaColor → VegaVertex i\n  | apexX | apexY\n  deriving DecidableEq\n\ndef VegaForward {i : ℕ} : VegaVertex i → VegaVertex i → Prop\n  | .red j, .blue k => j.val ≤ k.val\n  | .blue k, .green l => k.val ≤ l.val\n  | .green l, .red j => l.val < j.val\n  | .red _, .cycleX c | .red _, .cycleY c => c = .red\n  | .blue _, .cycleX c | .blue _, .cycleY c => c = .blue\n  | .green _, .cycleX c | .green _, .cycleY c => c = .green\n  | .cycleX c, .cycleY d => c ≠ d\n  | .apexX, .cycleX _ | .apexY, .cycleY _ | .apexX, .apexY => True\n  | _, _ => False\n\ndef VegaAllowed {i : ℕ} (deleteY deleteRedZero : Bool) : VegaVertex i → Prop\n  | .apexY => deleteY = false\n  | .red j => deleteRedZero = false ∨ j.val ≠ 0\n  | _ => True\n\ndef VegaAdj {i : ℕ} (deleteY deleteRedZero : Bool) (u v : VegaVertex i) : Prop :=\n  VegaAllowed deleteY deleteRedZero u ∧ VegaAllowed deleteY deleteRedZero v ∧\n    (VegaForward u v ∨ VegaForward v u)\n\ndef VegaTwelveVertexInvolution : VegaVertex 2 → VegaVertex 2\n  | .apexX => .cycleY .green\n  | .cycleY .green => .apexX\n  | .cycleX .green => .green 0\n  | .green _ => .cycleX .green\n  | .cycleY .red => .blue 0\n  | .blue j => if j.val = 0 then .cycleY .red else .blue j\n  | .cycleY .blue => .red 1\n  | .red j => if j.val = 1 then .cycleY .blue else .red j\n  | v => v\n\ndef wishpool_target_prop : Prop :=\n  Function.Involutive VegaTwelveVertexInvolution ∧\n  VegaTwelveVertexInvolution .apexY = .apexY ∧\n  ∀ u v : VegaVertex 2,\n    VegaAdj true false (VegaTwelveVertexInvolution u) (VegaTwelveVertexInvolution v) ↔\n      VegaAdj true false u v\n",
+    "state": "preparing",
+    "target_digest": "676110fb762e9ef0cd00634f287101a85d155fda4fefceecf3d227dd29765c46"
+  },
+  "target_id": "proposition"
+}
