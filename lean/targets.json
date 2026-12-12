@@ -24,6 +24,30 @@
           "value": "使十二顶点 Vega 图的一个对合成为可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+        "correspondence": {
+          "conclusion": "The displayed permutation swapping $x$ with $y_g$, $x_g$ with $g_0$, $y_r$ with $b_0$, and $y_b$ with $r_1$ is an involutive automorphism of the index-two Vega graph with $y$ deleted.",
+          "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+          "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+          "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+          "reviewer": "site-review-56jT9fWT9-jhqjxLXnxvTgnXfdQcnPVh1--kFJl0U6U",
+          "scope": "It permits exchanging the class-size sums in the twelve-vertex case of Lemma Five dot Two.",
+          "source_statement": "Read the quoted clause in Section 5.2, page 10, automorphism of the twelve-vertex Vega graph of the fixed edition."
+        },
+        "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+        "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+        "evidence": {
+          "audit_sha256": "ae92de19697848f7497e181607453dffa11cd8d731d745f6772c6a057a3cd1bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ed3c66884df53d6e8fbb42dc54699b1f146fe9aef0f7c9324f1202d36ccefff"
+        },
+        "nonvacuity": "The involution fixes the removed center and acts on the twelve retained vertices. Its four transpositions include the first center and the green shadow.",
+        "preparer": "site-publication-805f690bf4e834020b4d41c3ae3da373c6865180",
+        "reviewer": "site-review-56jT9fWT9-jhqjxLXnxvTgnXfdQcnPVh1--kFJl0U6U",
+        "source_sha256": "2b281f26e1829e7986a935d054060ffa02af69e63996c89570193a2320372a69",
+        "target_digest": "676110fb762e9ef0cd00634f287101a85d155fda4fefceecf3d227dd29765c46"
+      },
       "source": {
         "authors": [
           "César Bispo",
@@ -36,7 +60,7 @@
         "revision": "805f690bf4e834020b4d41c3ae3da373c6865180",
         "sha256": "2b281f26e1829e7986a935d054060ffa02af69e63996c89570193a2320372a69"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "676110fb762e9ef0cd00634f287101a85d155fda4fefceecf3d227dd29765c46"
     }
   }
