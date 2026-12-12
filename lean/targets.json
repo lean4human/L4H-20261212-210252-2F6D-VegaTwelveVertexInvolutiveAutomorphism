@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-210252-2F6D-VegaTwelveVertexInvolutiveAutomorphism",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "The displayed permutation swapping $x$ with $y_g$, $x_g$ with $g_0$, $y_r$ with $b_0$, and $y_b$ with $r_1$ is an involutive automorphism of the index-two Vega graph with $y$ deleted.",
+          "title": "An involution of the twelve-vertex Vega graph",
+          "value": "It permits exchanging the class-size sums in the twelve-vertex case of Lemma Five dot Two."
+        },
+        "zh": {
+          "statement": "交换 $x$ 与 $y_g$、$x_g$ 与 $g_0$、$y_r$ 与 $b_0$ 及 $y_b$ 与 $r_1$ 的置换是删去 $y$ 的二阶 Vega 图的对合自同构。",
+          "title": "十二顶点 Vega 图的一个对合",
+          "value": "使十二顶点 Vega 图的一个对合成为可独立核验的 Lean 命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "César Bispo",
+          "Walner Mendonça",
+          "Guilherme Oliveira Mota"
+        ],
+        "locator": "Section 5.2, page 10, automorphism of the twelve-vertex Vega graph",
+        "path": "README.md",
+        "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+        "revision": "805f690bf4e834020b4d41c3ae3da373c6865180",
+        "sha256": "2b281f26e1829e7986a935d054060ffa02af69e63996c89570193a2320372a69"
+      },
+      "state": "preparing",
+      "target_digest": "676110fb762e9ef0cd00634f287101a85d155fda4fefceecf3d227dd29765c46"
+    }
+  }
 }
